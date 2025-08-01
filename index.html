@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Registration Form</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(120deg, #89f7fe, #66a6ff);
+      font-family: Arial, sans-serif;
+    }
+
+    .form-container {
+      max-width: 500px;
+      margin: 50px auto;
+      padding: 20px;
+      background-color: #ffffff;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      border-radius: 12px;
+    }
+
+    .form-heading {
+      text-align: center;
+      color: #4a148c;
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      color: #333;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .error {
+      color: red;
+      font-size: 12px;
+      margin-top: 3px;
+    }
+
+    #strengthText {
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    #strengthMeter {
+      width: 100%;
+      height: 8px;
+      border-radius: 4px;
+      background-color: #ddd;
+      margin-top: 4px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 10px;
+      background-color: #4a148c;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #6a1b9a;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2 class="form-heading">🎓 Student Registration Form</h2>
+    <form id="registrationForm" onsubmit="return validateForm()">
+      <label>Name:</label>
+      <input type="text" id="name">
+      <div id="nameError" class="error"></div>
+
+      <label>Password:</label>
+      <input type="password" id="password" oninput="checkPasswordStrength()">
+      <div id="passwordError" class="error"></div>
+      <div id="strengthText"></div>
+      <progress id="strengthMeter" value="0" max="100"></progress>
+
+      <label>Email:</label>
+      <input type="text" id="email">
+      <div id="emailError" class="error"></div>
+
+      <label>Date of Birth:</label>
+      <input type="date" id="dob">
+      <div id="dobError" class="error"></div>
+
+      <label>Aadhar Number:</label>
+      <input type="text" id="aadhar" maxlength="12">
+      <div id="aadharError" class="error"></div>
+
+      <label>ABC ID:</label>
+      <input type="text" id="abcid" maxlength="12">
+      <div id="abcidError" class="error"></div>
+
+      <label>Gender:</label><br>
+      <input type="radio" name="gender" value="Male"> Male
+      <input type="radio" name="gender" value="Female"> Female
+      <input type="radio" name="gender" value="Other"> Other
+      <div id="genderError" class="error"></div>
+
+      <label>Hobbies:</label><br>
+      <input type="checkbox" value="Sports"> Sports
+      <input type="checkbox" value="Music"> Music
+      <input type="checkbox" value="Reading"> Reading
+
+      <label>Address:</label>
+      <textarea id="address"></textarea>
+      <div id="addressError" class="error"></div>
+
+      <label>Marks (0-100):</label>
+      <input type="number" id="marks">
+      <div id="marksError" class="error"></div>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    function validateForm() {
+      let isValid = true;
+      document.querySelectorAll('.error').forEach(el => el.innerHTML = '');
+
+      const name = document.getElementById("name").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const dob = document.getElementById("dob").value;
+      const aadhar = document.getElementById("aadhar").value.trim();
+      const abcid = document.getElementById("abcid").value.trim();
+      const gender = document.querySelector('input[name="gender"]:checked');
+      const address = document.getElementById("address").value.trim();
+      const marks = document.getElementById("marks").value.trim();
+
+      if (name === "") {
+        document.getElementById("nameError").innerHTML = "Name is required.";
+        isValid = false;
+      }
+      if (password.length < 6) {
+        document.getElementById("passwordError").innerHTML = "Password must be at least 6 characters.";
+        isValid = false;
+      }
+
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!emailPattern.test(email)) {
+        document.getElementById("emailError").innerHTML = "Please enter a valid email (e.g., abc@example.com).";
+        isValid = false;
+      }
+
+      if (dob === "") {
+        document.getElementById("dobError").innerHTML = "Date of birth is required.";
+        isValid = false;
+      }
+
+      if (!/^\d{12}$/.test(aadhar)) {
+        document.getElementById("aadharError").innerHTML = "Aadhar must be exactly 12 digits.";
+        isValid = false;
+      }
+
+      if (!/^\d{12}$/.test(abcid)) {
+        document.getElementById("abcidError").innerHTML = "ABC ID must be exactly 12 digits.";
+        isValid = false;
+      }
+
+      if (!gender) {
+        document.getElementById("genderError").innerHTML = "Please select gender.";
+        isValid = false;
+      }
+
+      if (address === "") {
+        document.getElementById("addressError").innerHTML = "Address is required.";
+        isValid = false;
+      }
+
+      const marksNum = parseInt(marks);
+      if (isNaN(marksNum) || marksNum < 0 || marksNum > 100) {
+        document.getElementById("marksError").innerHTML = "Enter marks between 0 and 100.";
+        isValid = false;
+      }
+
+      if (isValid) {
+        alert("Form submitted successfully!");
+      }
+
+      return isValid;
+    }
+
+    function checkPasswordStrength() {
+      const password = document.getElementById("password").value;
+      const meter = document.getElementById("strengthMeter");
+      const text = document.getElementById("strengthText");
+
+      let strength = 0;
+
+      if (password.length >= 6) strength += 20;
+      if (/[A-Z]/.test(password)) strength += 20;
+      if (/[a-z]/.test(password)) strength += 20;
+      if (/\d/.test(password)) strength += 20;
+      if (/[@$!%*?&]/.test(password)) strength += 20;
+
+      meter.value = strength;
+
+      if (strength < 40) {
+        text.innerHTML = "Weak Password";
+        text.style.color = "red";
+      } else if (strength < 80) {
+        text.innerHTML = "Moderate Password";
+        text.style.color = "orange";
+      } else {
+        text.innerHTML = "Strong Password";
+        text.style.color = "green";
+      }
+    }
+  </script>
+</body>
+</html>
